@@ -3,6 +3,7 @@ import { QueryClient } from "@tanstack/react-query";
 export const queryKeys = {
   products: ['products'],
   productDetail: (id: number) => ['products', 'detail', id],
+  categories: ['categories']
 }
 
 export const queryClient = new QueryClient({
