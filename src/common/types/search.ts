@@ -1,22 +1,13 @@
-export type SortField = 'price' | 'label' | 'id';
+import z from "zod";
 
-export type SortOrder = 'asc' | 'desc';
+const SortFieldSchema = z.enum(['price', 'label', 'id']).optional().catch(undefined);
+const SortOrderSchema = z.enum(['asc', 'desc']).optional().catch('asc');
 
-export interface ProductSearchParams {
-  price_gte: number;
-  price_lte: number;
-  _sort: SortField;
-  _order: SortOrder;
-}
+export const ProductSearchParamsSchema = z.object({
+  price_gte: z.coerce.number().min(0).max(1000).optional().catch(undefined),
+  price_lte: z.coerce.number().min(0).max(1000).optional().catch(undefined),
+  _sort: SortFieldSchema,
+  _order: SortOrderSchema,
+});
 
-export const SEARCH_DEFAULTS: ProductSearchParams = {
-  price_gte: 0,
-  price_lte: 1000,
-  _sort: 'id',
-  _order: 'asc',
-} as const;
-
-export const SEARCH_LIMITS = {
-  PRICE_MIN: 0,
-  PRICE_MAX: 1000,
-} as const;
+export type ProductSearchParams = z.infer<typeof ProductSearchParamsSchema>;
