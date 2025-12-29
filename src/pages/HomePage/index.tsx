@@ -36,7 +36,7 @@ function HomePage() {
 
   const { data: categories, isPending: isLoadingCategories, isError: categoriesError } = useCategoriesQuery();
 
-  const { data: products, isPending: isPendingProducts, isError: isErrorProducts } = useProductsQuery()
+  const { data: products, isPending: isPendingProducts, isError: isErrorProducts } = useProductsQuery(hasActiveFilters ? filters : undefined)
 
   const { mutate: createProduct } = useProductMutation()
 

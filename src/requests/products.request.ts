@@ -1,8 +1,11 @@
 import type { Product } from "../common/types/product"
+import type { ProductSearchParams } from "../common/types/search"
 import { api } from "../services/api"
 
-export async function fetchProducts(): Promise<Product[]> {
-  const { data } = await api.get<Product[]>('/products')
+export async function fetchProducts(filters?: Partial<ProductSearchParams>): Promise<Product[]> {
+  const { data } = await api.get<Product[]>('/products', {
+    params: filters,
+  })
   return data
 }
 
